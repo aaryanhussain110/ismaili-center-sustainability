@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Create the first event sustainability baseline for Ismaili Center Houston and track carbon, waste, food waste, and single-use items over time.">
+  <title>Event Sustainability Planner | Ismaili Center Houston</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b3d3a'/%3E%3Cpath d='M32 9 50 32 32 55 14 32Z' fill='none' stroke='%23d3a94f' stroke-width='4'/%3E%3Cpath d='M32 18v28M18 32h28' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="brandmark" aria-hidden="true"><span></span></div>
+    <div>
+      <p class="eyebrow">Ismaili Center Houston</p>
+      <h1>Event Sustainability Planner</h1>
+    </div>
+    <div class="header-actions">
+      <button class="quiet-button" id="loadSample" type="button">Load an example</button>
+      <button class="quiet-button" id="printSummary" type="button">Print / save PDF</button>
+    </div>
+  </header>
+
+  <nav class="app-tabs" aria-label="Planner sections" role="tablist">
+    <button id="tab-planner" role="tab" aria-selected="true" aria-controls="panel-planner" tabindex="0">Event planner</button>
+    <button id="tab-guide" role="tab" aria-selected="false" aria-controls="panel-guide" tabindex="-1">How it works</button>
+    <button id="tab-community" role="tab" aria-selected="false" aria-controls="panel-community" tabindex="-1">Community stewardship</button>
+    <button id="tab-progress" role="tab" aria-selected="false" aria-controls="panel-progress" tabindex="-1">Progress</button>
+  </nav>
+
+  <main>
+    <section id="panel-planner" class="tab-panel" role="tabpanel" aria-labelledby="tab-planner">
+    <section class="baseline-callout" aria-label="Baseline status">
+      <div><strong id="baselineStatus">No baseline exists yet</strong><span id="baselineDetail">The first completed event you save will become the starting point for future comparisons.</span></div>
+      <button class="text-button" id="viewProgress" type="button">View event history</button>
+    </section>
+    <section class="intro" aria-labelledby="intro-title">
+      <div>
+
+        <h2 id="intro-title">Your event record</h2>
+      </div>
+      <p>Start with the details you have. Choose how you got each number so the next volunteer knows what they can compare.</p>
+    </section>
+
+    <form id="planner" novalidate>
+      <div class="workspace">
+        <section class="inputs" aria-labelledby="inputs-title">
+          <div class="section-heading">
+
+            <h2 id="inputs-title">About the gathering</h2>
+          </div>
+
+          <fieldset>
+            <legend>Event details</legend>
+            <div class="field-grid event-details">
+              <label>Event name<input id="eventName" type="text" placeholder="Community dinner"></label>
+              <label>Event date<input id="eventDate" type="date"></label>
+              <label>Event type<select id="eventType"><option value="Community meal">Community meal</option><option value="Lecture or dialogue">Lecture or dialogue</option><option value="Cultural gathering">Cultural gathering</option><option value="Volunteer or civic event">Volunteer or civic event</option><option value="Private or rental event">Private or rental event</option><option value="Other">Other</option></select></label>
+              <label>Event duration<input id="duration" type="number" min="0" step="0.5" placeholder="0"><span class="unit">hours</span></label>
+              <label>Event stage<select id="eventStage"><option value="Planning estimate">Planning estimate</option><option value="Post-event actual">After the event</option></select></label>
+              <label class="wide-field">What did you try?<input id="actionsTested" type="text" placeholder="Example: staffed waste stations; ordered from RSVPs"></label>
+            </div>
+            <p class="field-help privacy-note">This browser keeps one draft on this device. On a shared device, clear the form before handing it over. Leave out personal details.</p>
+            <p id="draftStatus" role="status"></p>
+          </fieldset>
+
+          <fieldset>
+            <legend>Attendance and travel</legend>
+            <div class="field-grid">
+              <label>Attendees<input id="attendees" type="number" min="1" step="1" placeholder="0" required></label>
+              <label>Vehicles arriving<input id="vehicles" type="number" min="0" step="1" placeholder="0"></label>
+              <label>Average round trip per vehicle<input id="miles" type="number" min="0" step="0.1" placeholder="0"><span class="unit">miles</span></label>
+            </div>
+            <label class="quality-field">How did you get the travel figures?<select id="travelQuality"><option value="not-recorded">Not recorded</option><option value="estimated">Estimated</option><option value="measured">Counted or measured</option></select></label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Event energy</legend>
+            <div class="field-grid two">
+              <label>Electricity used for this event<input id="electricity" type="number" min="0" step="1" placeholder="0"><span class="unit">kWh</span></label>
+              <label>Natural gas<input id="gas" type="number" min="0" step="0.1" placeholder="0"><span class="unit">therms</span></label>
+            </div>
+            <p class="field-help">Use submeter data when available. Otherwise, compare the event period with a similar non-event day.</p>
+            <label class="quality-field">Energy data quality<select id="energyQuality"><option value="not-recorded">Not recorded</option><option value="estimated">Estimated by facilities</option><option value="measured">Metered</option></select></label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Waste after cleanup</legend><p class="field-help">Weigh each group of bags separately. Subtract the weight of any bins.</p>
+            <div class="field-grid three">
+              <label>Landfill<input id="landfill" type="number" min="0" step="1" placeholder="0"><span class="unit">lb</span></label>
+              <label>Recycling<input id="recycling" type="number" min="0" step="1" placeholder="0"><span class="unit">lb</span></label>
+              <label>Compost<input id="compost" type="number" min="0" step="1" placeholder="0"><span class="unit">lb</span></label>
+            </div>
+            <label class="quality-field">Waste data quality<select id="wasteQuality"><option value="not-recorded">Not recorded</option><option value="estimated">Estimated from bags</option><option value="measured">Weighed or hauler data</option></select></label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Single-use items</legend>
+            <div class="field-grid four">
+              <label>Plates or bowls<input id="plates" type="number" min="0" step="1" placeholder="0"></label>
+              <label>Cups<input id="cups" type="number" min="0" step="1" placeholder="0"></label>
+              <label>Cutlery sets<input id="cutlery" type="number" min="0" step="1" placeholder="0"></label>
+              <label>Bottles<input id="bottles" type="number" min="0" step="1" placeholder="0"></label>
+            </div>
+            <label class="quality-field">Single-use data quality<select id="singleUseQuality"><option value="not-recorded">Not recorded</option><option value="estimated">Estimated from purchases</option><option value="measured">Counted</option></select></label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Meals and leftovers</legend><p class="field-help">Count only discarded food as waste. Leave out meals set aside for donation.</p>
+            <div class="field-grid two">
+              <label>Meals ordered<input id="ordered" type="number" min="0" step="1" placeholder="0"></label>
+              <label>Meals served<input id="served" type="number" min="0" step="1" placeholder="0"></label>
+            </div>
+            <div class="field-grid three food-waste-grid">
+              <label>Kitchen preparation waste<input id="foodPrepWaste" type="number" min="0" step="0.1" placeholder="0"><span class="unit">lb</span></label>
+              <label>Unserved food discarded<input id="foodUnservedWaste" type="number" min="0" step="0.1" placeholder="0"><span class="unit">lb</span></label>
+              <label>Plate waste<input id="foodPlateWaste" type="number" min="0" step="0.1" placeholder="0"><span class="unit">lb</span></label>
+            </div>
+            <label class="quality-field">Food data quality<select id="foodQuality"><option value="not-recorded">Not recorded</option><option value="estimated">Estimated</option><option value="measured">Counted and weighed</option></select></label>
+          </fieldset>
+
+          <p id="reviewNote" role="status"></p>
+          <div class="form-actions">
+            <button class="secondary-button" type="submit">Review totals</button>
+            <button class="primary-button" id="saveEvent" type="button">Save completed event</button>
+            <button class="text-button" id="reset" type="button">Clear form</button>
+          </div>
+          <p class="save-message" id="saveMessage" role="status" aria-live="polite"></p>
+        </section>
+
+        <aside class="results" aria-live="polite" aria-labelledby="results-title">
+          <div class="section-heading light">
+            <p class="section-number">EVENT SNAPSHOT</p>
+            <div><span class="status-badge" id="resultStage">Planning estimate</span><h2 id="results-title" tabindex="-1">New event</h2></div>
+          </div>
+          <div class="hero-metric">
+            <span id="totalCarbon">N/A</span>
+            <small id="carbonLabel">Record travel or energy data to estimate operational carbon</small>
+          </div>
+          <div class="metric-lines">
+            <div><span>Carbon per attendee</span><strong id="perAttendee">N/A</strong></div>
+            <div><span>Total material waste</span><strong id="wasteTotal">N/A</strong></div>
+            <div><span>Waste kept out of landfill</span><strong id="diversion">N/A</strong></div>
+            <div><span>Food waste</span><strong id="foodWasteTotal">N/A</strong></div>
+            <div><span>Single-use items</span><strong id="singleUseTotal">N/A</strong></div>
+            <div><span>Data coverage</span><strong id="dataCoverage">0 of 5</strong></div>
+          </div>
+          <div class="breakdown" aria-label="Estimated carbon breakdown">
+            <div><span>Travel</span><div class="track"><i id="travelBar"></i></div><strong id="travelCarbon">1,408</strong></div>
+            <div><span>Electricity</span><div class="track"><i id="electricityBar"></i></div><strong id="electricityCarbon">251</strong></div>
+            <div><span>Gas</span><div class="track"><i id="gasBar"></i></div><strong id="gasCarbon">106</strong></div>
+          </div>
+          <p class="screening-note">The carbon estimate covers travel, electricity and gas. Food and materials are tracked separately. Use these estimates for planning.</p>
+        </aside>
+      </div>
+    </form>
+
+    <section class="actions" aria-labelledby="actions-title">
+      <div class="section-heading">
+
+        <h2 id="actions-title">Ideas for the next event</h2>
+      </div>
+      <ol id="recommendations"></ol>
+    </section>
+
+    <section class="pilot" aria-labelledby="pilot-title">
+      <div>
+        <p class="section-number">Proposed 90-day pilot</p>
+        <h2 id="pilot-title">What could we try over three months?</h2>
+      </div>
+      <div class="timeline">
+        <article><span>Month 1</span><h3>Record one gathering</h3><p>Agree on who will count guests, weigh bags and check the meters. Save the results for comparison.</p></article>
+        <article><span>Month 2</span><h3>Test one or two low-cost changes</h3><p>For a comparable event, try staffed waste stations, RSVP-based food ordering, reusable serviceware, or water refill stations. Record what changed.</p></article>
+        <article><span>Month 3</span><h3>Compare and choose</h3><p>Compare per-attendee results. Keep only practices that reduced impact and were practical for staff, volunteers, vendors, and guests.</p></article>
+      </div>
+    </section>
+
+    <section class="method" aria-labelledby="method-title">
+      <div class="section-heading">
+        <p class="section-number">METHOD AND SOURCES</p>
+        <h2 id="method-title">Boundaries and sources</h2>
+      </div>
+      <div class="method-grid">
+        <div>
+          <h3>What this screen includes</h3>
+          <p>Passenger vehicles, event electricity, on-site natural gas, material waste, food waste by source, meals ordered and served, and four common single-use categories. Travel uses 0.400 kg CO2e per vehicle-mile as a rounded planning factor. Electricity uses 0.334 kg CO2e per kWh from EPA eGRID 2023 ERCT total output data. Natural gas uses 5.3 kg CO2 per therm.</p>
+        </div>
+        <div>
+          <h3>What it leaves out</h3>
+          <p>The carbon total excludes air travel, freight, food production, purchased goods, refrigerants, water, and waste-treatment emissions. Waste, food, and single-use results are reported as separate operational indicators. Use EPA WARM, ENERGY STAR Portfolio Manager, or a qualified practitioner for formal reporting.</p>
+        </div>
+      </div>
+      <div class="sources">
+        <a href="https://www.epa.gov/p2/green-meetings" target="_blank" rel="noreferrer">EPA Green Meetings</a>
+        <a href="https://www.epa.gov/egrid/summary-data" target="_blank" rel="noreferrer">EPA eGRID 2023</a>
+        <a href="https://www.energystar.gov/buildings/benchmark" target="_blank" rel="noreferrer">ENERGY STAR Portfolio Manager</a>
+        <a href="https://www.epa.gov/sustainable-management-food/wasted-food-scale" target="_blank" rel="noreferrer">EPA Wasted Food Scale</a>
+        <a href="https://www.epa.gov/greenerproducts/identifying-sustainable-food-service-and-food-service-ware" target="_blank" rel="noreferrer">EPA Sustainable Food Service Ware</a>
+        <a href="https://sustainable.harvard.edu/resources/meetings-and-events/" target="_blank" rel="noreferrer">Harvard Sustainable Meetings</a>
+        <a href="https://www.iso.org/standard/86389.html" target="_blank" rel="noreferrer">ISO 20121:2024</a>
+      </div>
+    </section>
+    </section>
+
+    <section id="panel-guide" class="tab-panel" role="tabpanel" aria-labelledby="tab-guide" hidden>
+      <section class="page-lead">
+        <p class="section-number">HOW IT WORKS</p>
+        <h2>Keeping a useful event record</h2>
+        <p>Your first saved event gives you a starting point, called a baseline. For a fair comparison, choose another gathering with a similar menu, length and number of guests.</p>
+      </section>
+      <section class="steps" aria-label="Three-step process">
+        <article><span>BEFORE THE EVENT</span><h3>Plan</h3><p>Enter expected attendance, event type, duration, travel, energy, materials, meals, and the practice you intend to test.</p></article>
+        <article><span>AFTER THE EVENT</span><h3>Measure and save</h3><p>Change the status to “After the event,” replace estimates with observed values, label each category’s data quality, and save the record.</p></article>
+        <article><span>FOR THE NEXT EVENT</span><h3>Compare and improve</h3><p>Compare similar events per attendee, review what changed, and keep practices that produce a practical improvement.</p></article>
+      </section>
+      <section class="smart-guidance" aria-labelledby="smart-guidance-title">
+        <div><h2 id="smart-guidance-title">Where do the suggestions come from?</h2></div>
+        <p>The planner uses the figures you enter. For example, if you ordered more meals than you served, it may suggest checking the guest list with the caterer before your next order.</p>
+      </section>
+      <section class="glossary" aria-labelledby="glossary-title">
+        <div class="section-heading"><p class="section-number">PLAIN-LANGUAGE GLOSSARY</p><h2 id="glossary-title">Terms used in the planner</h2></div>
+        <dl>
+          <div><dt>CO2e</dt><dd>“Carbon dioxide equivalent.” A common unit that combines the warming effect of different greenhouse gases.</dd></div>
+          <div><dt>kWh</dt><dd>Kilowatt-hour, the standard unit used on an electricity bill.</dd></div>
+          <div><dt>Therm</dt><dd>A billing unit for natural gas. One therm is about 100,000 British thermal units.</dd></div>
+          <div><dt>Event electricity</dt><dd>Electricity attributable to the event, ideally measured from setup through teardown or estimated against a similar non-event period.</dd></div>
+          <div><dt>Waste kept out of landfill</dt><dd>The share of measured waste sent to recycling or composting. Formal reports often call this the diversion rate.</dd></div>
+          <div><dt>Food waste</dt><dd>Preparation scraps, unserved food, and plate waste measured separately so organizers can identify where prevention is possible.</dd></div>
+          <div><dt>Single-use items</dt><dd>Disposable plates, bowls, cups, cutlery sets, and bottles used for one event, regardless of whether they are landfilled, recycled, or composted.</dd></div>
+          <div><dt>Data coverage</dt><dd>The number of sections with estimates or measurements. You can save an event even if you only have figures for one section.</dd></div>
+          <div><dt>Screening estimate</dt><dd>A decision-support estimate using simplified factors. It is appropriate for finding priorities, not for making verified environmental claims.</dd></div>
+          <div><dt>ERCT</dt><dd>The EPA eGRID subregion used for most of the Texas electric grid. Confirm the correct utility region before formal reporting.</dd></div>
+          <div><dt>Embodied emissions</dt><dd>Emissions from making and transporting products, food, construction materials, and equipment. They are outside this tool’s current scope.</dd></div>
+          <div><dt>EPA WARM</dt><dd>A U.S. EPA model for comparing greenhouse gas and energy effects of waste-management choices.</dd></div>
+        </dl>
+      </section>
+      <section class="method guide-method" aria-labelledby="guide-method-title">
+        <div class="section-heading"><p class="section-number">SCOPE &amp; SOURCES</p><h2 id="guide-method-title">What the numbers mean</h2></div>
+        <div class="method-grid">
+          <div><h3>Included in the carbon estimate</h3><p>Passenger vehicles, electricity used for the event, and on-site natural gas. If either travel or energy is unrecorded, the tool labels the carbon result partial.</p></div>
+          <div><h3>Not included</h3><p>Air travel, freight, refrigerants, water, food production, embodied emissions, and full waste life-cycle impacts. Add those only with reliable data and an appropriate method.</p></div>
+        </div>
+        <div class="sources">
+          <a href="https://www.epa.gov/p2/green-meetings" target="_blank" rel="noreferrer">EPA Green Meetings</a>
+          <a href="https://www.epa.gov/egrid/summary-data" target="_blank" rel="noreferrer">EPA eGRID</a>
+          <a href="https://www.energystar.gov/buildings/benchmark" target="_blank" rel="noreferrer">ENERGY STAR Portfolio Manager</a>
+          <a href="https://www.epa.gov/sustainable-management-food/wasted-food-scale" target="_blank" rel="noreferrer">EPA Wasted Food Scale</a>
+          <a href="https://www.epa.gov/greenerproducts/identifying-sustainable-food-service-and-food-service-ware" target="_blank" rel="noreferrer">EPA Sustainable Food Service Ware</a>
+          <a href="https://sustainable.harvard.edu/resources/meetings-and-events/" target="_blank" rel="noreferrer">Harvard Sustainable Meetings</a>
+          <a href="https://www.iso.org/standard/86389.html" target="_blank" rel="noreferrer">ISO 20121:2024</a>
+        </div>
+      </section>
+      <section class="practice-library" aria-labelledby="practice-title">
+        <div class="section-heading"><p class="section-number">PRACTICAL OPTIONS</p><h2 id="practice-title">Low-cost practices worth testing</h2></div>
+        <div class="practice-grid">
+          <article><h3>Waste stations together</h3><p>Place landfill, recycling, and compost bins together with picture-based signs. Staff the stations during the busiest meal period.</p></article>
+          <article><h3>Order from confirmed attendance</h3><p>Use current RSVP counts, a documented buffer, smaller first portions, and a food-safety-approved plan for usable surplus.</p></article>
+          <article><h3>Reduce disposables at the source</h3><p>Start with water pitchers or refill stations, bulk condiments, and reusable or rented serviceware where washing and return logistics allow.</p></article>
+          <article><h3>Use a simple weighing kit</h3><p>Label containers for landfill, recycling, compost, preparation waste, unserved food, and plate waste. Record weights after service.</p></article>
+        </div>
+      </section>
+    </section>
+
+    <section id="panel-community" class="tab-panel" role="tabpanel" aria-labelledby="tab-community" hidden>
+      <section class="stewardship-hero">
+        <div>
+          <p class="pilot-label">PROPOSED FOR THE 90-DAY PILOT</p>
+          <h2>Community Stewardship Team</h2>
+          <p class="stewardship-intro">At a community dinner, one volunteer might count meals while another helps guests sort their plates. Before you leave, pass your figures to the person saving the event.</p>
+        </div>
+        <blockquote>“I am proud that this Center has been built to LEED Gold standard, reflecting our commitment to stewardship of the earth, an ethic that our faith requires of us.”<cite>Mawlana Shah Rahim al-Hussaini Aga Khan V<br><a target="_blank" rel="noopener noreferrer" href="https://the.akdn/en/resources-media/resources/speeches/speech-by-his-highness-the-aga-khan-opening-of-the-ismaili-center-houston">Opening address, Ismaili Center Houston, 6 November 2025</a></cite></blockquote>
+      </section>
+      <section class="role-grid" aria-label="Suggested volunteer roles">
+        <article><span>ARRIVAL</span><h3>Mobility hosts</h3><p>Welcome guests, point out shared-ride drop-off areas, and count arriving vehicles for a better travel estimate.</p></article>
+        <article><span>MEAL SERVICE</span><h3>Food stewards</h3><p>Record meals served and usable surplus, then follow the Center’s food-safety and donation procedures.</p></article>
+        <article><span>WASTE STATIONS</span><h3>Sorting guides</h3><p>Help guests choose the correct stream and note recurring confusion for better signs at the next event.</p></article>
+        <article><span>FACILITIES</span><h3>Data liaison</h3><p>Record the agreed meter window and confirm which rooms and equipment were active.</p></article>
+      </section>
+      <section class="stewardship-story">
+        <div><h2>After the last guest leaves</h2></div>
+        <div><p>Thank the volunteers and share one observation with the next team. Here’s an example of a handover note.</p><blockquote>“Several guests asked where to put their cups. Next time, let’s post a picture of the cup above the right bin.”</blockquote></div>
+      </section>
+      <section class="evidence-note">
+        <h3>Why this fits the community</h3>
+        <p>These suggested roles draw on the Ismaili tradition of voluntary service. The Center can adapt them to suit each gathering.</p>
+        <div class="sources">
+          <a href="https://the.akdn/en/resources-media/whats-new/news-release/his-highness-the-aga-khan-and-houston-mayor-john-whitmire-open-ismaili-center" target="_blank" rel="noreferrer">AKDN: Ismaili Center Houston opening</a>
+          <a href="https://the.akdn/en/resources-media/resources/speeches/speech-by-his-highness-the-aga-khan-opening-of-the-ismaili-center-houston" target="_blank" rel="noreferrer">Opening address</a>
+          <a href="https://the.akdn/en/how-we-work/our-approach/our-approach-to-development" target="_blank" rel="noreferrer">AKDN: environmental stewardship and volunteerism</a>
+          <a href="https://static.the.akdn/53832/1711558268-2-ismaili-civic-communication-partnership-guidelines.pdf" target="_blank" rel="noreferrer">Ismaili CIVIC environmental stewardship examples</a>
+        </div>
+      </section>
+    </section>
+
+    <section id="panel-progress" class="tab-panel" role="tabpanel" aria-labelledby="tab-progress" hidden>
+      <section class="page-lead progress-lead">
+        <p class="section-number">PROGRESS OVER TIME</p>
+        <h2>Compare two gatherings</h2>
+        <p>Choose similar events. Check the figures per guest and read what the team changed between events.</p>
+      </section>
+
+      <section class="storage-notice" aria-label="Storage information">
+        <div><strong id="savedCount">0 saved events</strong><span>Saved only in this browser.</span></div>
+        <button class="secondary-button" id="downloadCsv" type="button">Download CSV</button>
+        <button class="secondary-button" id="restore" type="button">Import CSV</button>
+        <input hidden type="file" accept=".csv" id="csvFile">
+      </section>
+
+      <p id="importStatus" role="status">Import an original planner CSV to transfer records between browsers. Existing records stay in place.</p>
+      <section id="trend" hidden>
+        <h2>Event history at a glance</h2>
+        <p id="attendanceSummary"></p>
+        <label>Compare per guest<select id="metricChoice">
+          <option>Waste (lb)</option><option>Food waste (lb)</option><option>Single-use items</option><option>Travel and energy (kg CO2e)</option>
+        </select></label>
+        <p id="trendNote"></p><div id="bars"></div>
+      </section>
+      <section class="comparison" aria-labelledby="comparison-title">
+        <div class="section-heading"><p class="section-number">COMPARISON</p><h2 id="comparison-title">Baseline and follow-up</h2></div>
+        <div class="compare-selectors">
+          <label>Baseline event<select id="baselineEvent"></select></label>
+          <label>Follow-up event<select id="followupEvent"></select></label>
+        </div>
+        <div class="comparison-empty" id="comparisonEmpty">Save the first completed event to establish a baseline.</div>
+        <p class="actions-compared" id="actionsCompared" hidden><strong>Actions recorded for the follow-up:</strong> <span></span></p>
+        <div class="comparison-grid" id="comparisonGrid" hidden>
+          <article><span>Total operational carbon</span><strong id="compareCarbon">N/A</strong><small id="compareCarbonDetail"></small></article>
+          <article><span>Carbon per attendee</span><strong id="comparePerPerson">N/A</strong><small id="comparePerPersonDetail"></small></article>
+          <article><span>Waste kept out of landfill</span><strong id="compareDiversion">N/A</strong><small id="compareDiversionDetail"></small></article>
+          <article><span>Total waste per attendee</span><strong id="compareWaste">N/A</strong><small id="compareWasteDetail"></small></article>
+          <article><span>Food waste per attendee</span><strong id="compareFoodWaste">N/A</strong><small id="compareFoodWasteDetail"></small></article>
+          <article><span>Single-use items per attendee</span><strong id="compareSingleUse">N/A</strong><small id="compareSingleUseDetail"></small></article>
+        </div>
+        <p class="comparison-caution">Compare similar events. Changes in attendance, weather, room use, menu, or event length can affect the result independently of sustainability actions.</p>
+      </section>
+
+      <section class="history" aria-labelledby="history-title">
+        <div class="section-heading"><p class="section-number">SAVED RECORDS</p><h2 id="history-title">Event history</h2></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Event</th><th>Type</th><th>Date</th><th>Attendees</th><th>kg CO2e</th><th>Waste / person</th><th>Food waste / person</th><th>Single-use / person</th><th>Data coverage</th><th></th></tr></thead>
+            <tbody id="historyRows"></tbody>
+          </table>
+        </div>
+        <p class="history-empty" id="historyEmpty">No completed events have been saved yet.</p>
+      </section>
+    </section>
+  </main>
+
+  <footer><p>Independent planning prototype prepared for consideration by the Ismaili Center Houston. It is not an official Center publication or an environmental certification. Verify governance, accessibility, vendor requirements, local collection rules, and utility data before adoption.</p></footer>
+  <script src="app.js"></script>
+</body>
+</html>
